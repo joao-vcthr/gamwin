@@ -27,10 +27,11 @@ $ProjectRoot = Split-Path -Parent $PSScriptRoot
 
 . "$ProjectRoot\functions\Helpers\Write-Log.ps1"
 . "$ProjectRoot\functions\Helpers\Set-RegistryValue.ps1"
-. "$ProjectRoot\functions\Set\Set-SystemClock.ps1"
-. "$ProjectRoot\functions\Set\Set-PowerPlan.ps1"
-. "$ProjectRoot\functions\Set\Set-DnsProvider.ps1"
-. "$ProjectRoot\functions\Disable\Disable-SystemRestore.ps1"
+. "$ProjectRoot\functions\System\Set-SystemClock.ps1"
+. "$ProjectRoot\functions\System\Set-PowerPlan.ps1"
+. "$ProjectRoot\functions\System\Set-DnsProvider.ps1"
+. "$ProjectRoot\functions\System\Set-KeyboardLayout.ps1"
+. "$ProjectRoot\functions\System\Disable-SystemRestore.ps1"
 . "$ProjectRoot\functions\UI\Write-Menu.ps1"
 
 Write-Header 'SYSTEM SETUP'
