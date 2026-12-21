@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $owner = 'joao-vcthr'
 $repo = 'gamwin'
-$version = 'v0.1.3'
+$version = 'v0.26.12.1'
 
 $tempRoot = Join-Path $env:TEMP 'gamwin'
 $zipPath = Join-Path $tempRoot "$version.zip"
