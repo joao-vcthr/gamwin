@@ -24,7 +24,7 @@ function Write-Banner {
 :......::::..:::::..::..:::::..:::...::...:::....::..::::..::
 '@
 
-    $version = 'v0.1.4'
+    $version = 'v0.26.12.1'
     $colors = 'Cyan', 'Cyan', 'Cyan', 'DarkCyan', 'DarkCyan', 'Blue', 'Blue', 'DarkBlue'
     $lines = $logo -split "`r?`n"
     $logoWidth = $lines[-1].TrimEnd().Length
@@ -32,7 +32,7 @@ function Write-Banner {
     $rightPadding = 0
     $leftPadding = $logoWidth - $versionText.Length - $rightPadding
 
-    Clear-Host
+    ## Clear-Host
     Write-Host ""
 
     for ($i = 0; $i -lt $lines.Count; $i++) {
