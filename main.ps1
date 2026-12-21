@@ -1,9 +1,10 @@
 <#
 .SYNOPSIS
-    The main entry point for GamWin.
+    The main entry point for MW4E.
 
 .DESCRIPTION
-    This script is the main entry point for GamWin, displaying the main menu, handling user input and executing the selected actions.
+    This script is the main entry point for MW4E, displaying the main menu,
+    handling user input and executing the selected actions.
 
 .NOTES
     This script requires administrator privileges to run.
@@ -20,14 +21,17 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\functions\Helpers\Start-Elevated.ps1"
 
 $script:ExitRequested = $false
+$MenusRoot = Join-Path -Path $PSScriptRoot -ChildPath 'menus'
 $ScriptsRoot = Join-Path -Path $PSScriptRoot -ChildPath 'scripts'
+
 $MenuOptions = Import-PowerShellDataFile -Path "$PSScriptRoot\configs\menu\MainMenu.psd1"
+$Options = @($MenuOptions.Values | ForEach-Object { $_['OptionId'] } | Sort-Object)
 
 do {
     Write-Banner
     Write-Menu -Options $MenuOptions -MenuName 'MENU'
 
-    $choice = (Read-Host 'Enter your choice (1-9, E, 0)').Trim().ToUpperInvariant()
+    $choice = (Read-Host "Enter your choice ($($Options -join ','))").Trim().ToUpperInvariant()
     $selected = $MenuOptions.Values | Where-Object { $_.OptionId -eq $choice }
     $OptionId = if ($selected) {
         $selected.OptionId
@@ -40,12 +44,16 @@ do {
     try {
         switch ($OptionId) {
             'Invalid' { Write-Fail 'Invalid choice. Please try again.' }
-            '0' { Write-Host 'Exiting...' ; $script:ExitRequested = $true }
+            'X' { Write-Host 'Exiting...' ; $script:ExitRequested = $true }
             default {
-                if ($selected.NeedsAdmin) {
+                if ($selected.IsMenu) {
+                    & (Join-Path -Path $MenusRoot -ChildPath $selected.FileName)
+                }
+                elseif ($selected.NeedsAdmin) {
                     Start-Elevated -ScriptsRoot $ScriptsRoot -ScriptFile $selected.FileName
-                } else {
-                    & (Join-Path $ScriptsRoot $selected.FileName)
+                }
+                else {
+                    & (Join-Path -Path $ScriptsRoot -ChildPath $selected.FileName)
                 }
             }
         }
