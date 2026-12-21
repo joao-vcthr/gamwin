@@ -3,6 +3,7 @@
         Name       = 'Setup System'
         FileName   = 'SetupSystem.ps1'
         NeedsAdmin = $true
+        IsMenu     = $false
         OptionId   = '1'
         Order      = 1
     }
@@ -11,6 +12,7 @@
         Name       = 'Debloat System'
         FileName   = 'DebloatSystem.ps1'
         NeedsAdmin = $true
+        IsMenu     = $false
         OptionId   = '2'
         Order      = 2
     }
@@ -19,6 +21,7 @@
         Name       = 'Install Dependencies'
         FileName   = 'InstallDependencies.ps1'
         NeedsAdmin = $true
+        IsMenu     = $false
         OptionId   = '3'
         Order      = 3
     }
@@ -27,47 +30,35 @@
         Name       = 'Install Applications'
         FileName   = 'InstallApplications.ps1'
         NeedsAdmin = $false
+        IsMenu     = $false
         OptionId   = '4'
         Order      = 4
-    }
-
-    ImportBackup = @{
-        Name       = 'Import Backup'
-        FileName   = 'ImportBackup.ps1'
-        NeedsAdmin = $false
-        OptionId   = '5'
-        Order      = 5
-    }
-
-    CleanSystem = @{
-        Name       = 'Clean System'
-        FileName   = 'CleanSystem.ps1'
-        NeedsAdmin = $true
-        OptionId   = '6'
-        Order      = 6
     }
 
     ConfigurePrivacy = @{
         Name       = 'Configure Privacy'
         FileName   = 'ConfigurePrivacy.ps1'
         NeedsAdmin = $true
-        OptionId   = '7'
-        Order      = 7
+        IsMenu     = $false
+        OptionId   = '5'
+        Order      = 5
     }
 
     ConfigureSystemBehavior = @{
         Name       = 'Configure System Behavior'
         FileName   = 'ConfigureSystemBehavior.ps1'
         NeedsAdmin = $true
-        OptionId   = '8'
-        Order      = 8
+        IsMenu     = $false
+        OptionId   = '6'
+        Order      = 6
     }
 
-    DisableServices = @{
-        Name       = 'Disable Services'
-        FileName   = 'DisableServices.ps1'
-        NeedsAdmin = $true
-        OptionId   = '9'
+    Maintenance = @{
+        Name       = 'Maintenance'
+        FileName   = 'Maintenance.ps1'
+        NeedsAdmin = $false
+        IsMenu     = $true
+        OptionId   = 'M'
         Order      = 9
     }
 
@@ -75,21 +66,14 @@
         Name       = 'Extras'
         FileName   = 'Extras.ps1'
         NeedsAdmin = $false
+        IsMenu     = $true
         OptionId   = 'E'
         Order      = 10
     }
 
-    OpenGuide = @{
-        Name       = 'Open Guide'
-        FileName   = 'OpenGuide.ps1'
-        NeedsAdmin = $false
-        OptionId   = 'G'
-        Order      = 11
-    }
-
     Exit = @{
         Name      = 'Exit'
-        OptionId  = '0'
-        Order     = 12
+        OptionId  = 'X'
+        Order     = 11
     }
 }
