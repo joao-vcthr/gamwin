@@ -19,7 +19,7 @@
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 
-. "$ProjectRoot\..\functions\Set\Set-DnsProvider.ps1"
+. "$ProjectRoot\..\functions\System\Set-DnsProvider.ps1"
 . "$ProjectRoot\..\functions\Helpers\Write-Log.ps1"
 . "$ProjectRoot\..\functions\UI\Write-Menu.ps1"
 
