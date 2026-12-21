@@ -23,14 +23,6 @@
         Order         = 3
     }
 
-    NextDNS = @{
-        Name          = 'NextDNS'
-        IPV4Addresses = @('45.90.28.210', '45.90.30.210')
-        IPV6Addresses = @('2a07:a8c0::2c:2ff8', '2a07:a8c1::2c:2ff8')
-        OptionId      = '4'
-        Order         = 4
-    }
-
     KeepCurrent = @{
         Name          = 'Keep Current DNS'
         OptionId      = 'K'
