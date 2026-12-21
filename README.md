@@ -39,10 +39,6 @@ This will give the necessary permissions and download the bootstrap script and r
 
 The execution policy will revert to the previous state when the PowerShell window is closed.
 
-### Using the launcher
-
-Go to 'Gamwin' folder on file explorer, right-click 'launcher.ps1' and click 'Run with Powershell'
-
 ### Cloning the repo manually, and using starting gamwin from the main.ps1 file 
 
 If you prefer to work locally from a checked-out copy:
@@ -76,8 +72,18 @@ powershell -ExecutionPolicy Bypass -File ".\scripts\InstallDependencies.ps1"
 powershell -ExecutionPolicy Bypass -File ".\scripts\InstallApplications.ps1"
 powershell -ExecutionPolicy Bypass -File ".\scripts\ConfigureSystemBehavior.ps1"
 powershell -ExecutionPolicy Bypass -File ".\scripts\ConfigurePrivacy.ps1"
-powershell -ExecutionPolicy Bypass -File ".\scripts\DisableServices.ps1"
-powershell -ExecutionPolicy Bypass -File ".\scripts\CleanSystem.ps1"
+powershell -ExecutionPolicy Bypass -File ".\scripts\maintenance\CleanSystem.ps1"
+powershell -ExecutionPolicy Bypass -File ".\scripts\maintenance\OptimizeDisk.ps1"
+powershell -ExecutionPolicy Bypass -File ".\scripts\maintenance\RepairSystem.ps1"
+powershell -ExecutionPolicy Bypass -File ".\scripts\extras\SetNewDnsProvider.ps1"
+powershell -ExecutionPolicy Bypass -File ".\scripts\extras\DisableMultiPlaneOverlay.ps1"
+```
+
+You can also launch the sub-menus directly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\menus\Maintenance.ps1"
+powershell -ExecutionPolicy Bypass -File ".\menus\Extras.ps1"
 ```
 
 > For a clean Windows 11 install, start with the menu-driven flow and follow the recommended order in the next section.
@@ -91,31 +97,40 @@ The interactive menu in `./main.ps1` includes the following actions:
 | Menu option | Script | What it does |
 |---|---|---|
 | 1 | `SetupSystem.ps1` | Basic OS setup: system clock, network/DNS, keyboard layout, delivery optimization, power plan, and system restore disablement. |
-| 2 | `DebloatSystem.ps1` | Removes AppX packages, optional capabilities, Windows features, and OneDrive based on the config data. |
+| 2 | `DebloatSystem.ps1` | Removes AppX packages, optional capabilities, Windows features, OneDrive, AI features, and services based on config data. |
 | 3 | `InstallDependencies.ps1` | Enables .NET 3.5 and installs dependency packages from `configs/install/Dependencies.psd1`. |
 | 4 | `InstallApplications.ps1` | Installs gaming and utility apps from `configs/install/GamingApplications.psd1`. |
-| 5 | `ImportBackup.ps1` | Imports the saved backup/configuration profile for the system. |
-| 6 | `CleanSystem.ps1` | Runs a cleanup pass: WinSxS component cleanup, temp files, recycle bin, DNS cache, Winsock reset, and TRIM optimization. |
-| 7 | `ConfigurePrivacy.ps1` | Disables app permissions and telemetry. |
-| 8 | `ConfigureSystemBehavior.ps1` | Disables pointer precision, Game DVR, and enables taskbar end-task behavior. |
-| 9 | `DisableServices.ps1` | Stops and disables non-essential services defined in `configs/Services.psd1`. |
-| E | `Extras.ps1` | Opens a secondary menu with additional tasks such as DNS tweaks, MPO disabling, and repair flows. |
-| 0 | — | Exits the menu. |
+| 5 | `ConfigurePrivacy.ps1` | Disables app permissions and telemetry. |
+| 6 | `ConfigureSystemBehavior.ps1` | Disables pointer precision, Game DVR, and enables taskbar end-task behavior. |
+| M | `menus/Maintenance.ps1` | Opens the maintenance submenu (Clean System, Optimize Disk, Repair System). |
+| E | `menus/Extras.ps1` | Opens the extras submenu (Change DNS Provider, Disable Multi-Plane Overlay). |
+| X | — | Exits the menu. |
 
 ---
 
 ## Extra scripts
 
-These scripts are available through the `Extras` menu (`scripts/Extras.ps1`, main menu option `E`) and can also be run standalone from `scripts/extras/`:
+These scripts are available through the `Extras` menu (`menus/Extras.ps1`, main menu option `E`) and can also be run standalone from `scripts/extras/`:
 
 | Menu option | Script | What it does |
 |---|---|---|
 | 1 | `SetNewDnsProvider.ps1` | Changes the DNS provider used by the Ethernet adapter (Cloudflare, Google, OpenDNS, Quad9, reset to default, or keep the current configuration). |
-| 2 | `RepairSystem.ps1` | Runs repair tasks such as `DISM /RestoreHealth`, `sfc /scannow`, offline volume repair, and SSD TRIM optimization. |
-| 3 | `DisableMultiPlaneOverlay.ps1` | Disables Multi-Plane Overlay (MPO) in the Desktop Window Manager. |
-| 0 | — | Returns to the main menu. |
+| 2 | `DisableMultiPlaneOverlay.ps1` | Disables Multi-Plane Overlay (MPO) in the Desktop Window Manager. |
+| R | — | Returns to the main menu. |
 
 > These require administrator privileges. Use the repair and cleanup routines periodically when system errors, slowness, or storage issues appear.
+
+---
+
+## Maintenance menu
+
+The `Maintenance` menu (`menus/Maintenance.ps1`, main menu option `M`) provides system upkeep tasks:
+
+| Script | What it does |
+|---|---|
+| `scripts/maintenance/CleanSystem.ps1` | Runs a cleanup pass: WinSxS component cleanup, temp files, recycle bin, DNS cache, Winsock reset, and TRIM optimization. |
+| `scripts/maintenance/OptimizeDisk.ps1` | Optimizes and defragments disks. |
+| `scripts/maintenance/RepairSystem.ps1` | Runs repair tasks such as `DISM /RestoreHealth`, `sfc /scannow`, offline volume repair, and SSD TRIM optimization. |
 
 ---
 
@@ -130,8 +145,7 @@ For a fresh Windows 11 install, the typical order is:
 5. Choose `Install Applications`
 6. Choose `Configure Privacy`
 7. Choose `Configure System Behavior`
-8. Choose `Configure Services`
-9. Run `Clean System` at the end
+8. Choose `Maintenance` → `Clean System` at the end
 
 For the full walkthrough, including manual Windows settings, drivers, and app-specific personalization, see **[windows-gaming-post-install-guide.md](./windows-gaming-post-install-guide.md)**.
 
@@ -142,15 +156,16 @@ For the full walkthrough, including manual Windows settings, drivers, and app-sp
 ```text
 .
 │   bootstrap.ps1
-│   launcher.ps1
 │   main.ps1
 │   README.md
 │
 ├───configs
 │   ├───debloat
 │   │       AppxPackages.psd1
+│   │       AI.psd1
 │   │       Capabilities.psd1
 │   │       Features.psd1
+│   │       Services.psd1
 │   │
 │   ├───install
 │   │       Dependencies.psd1
@@ -159,43 +174,48 @@ For the full walkthrough, including manual Windows settings, drivers, and app-sp
 │   ├───menu
 │   │       ExtrasMenu.psd1
 │   │       MainMenu.psd1
+│   │       MaintenanceMenu.psd1
 │   │
 │   ├───network
 │   │       DnsServerAddresses.psd1
 │   │
-│   └───system
+│   └───privacy
 │           AppPermissions.psd1
-│           Services.psd1
+│           Telemetry.psd1
 │
 ├───functions
-│   ├───Disable
-│   │       Disable-AppPermissions.ps1
+│   ├───Debloat
+│   │       Disable-AI.ps1
 │   │       Disable-Features.ps1
-│   │       Disable-GameDVR.ps1
-│   │       Disable-PointerPrecision.ps1
 │   │       Disable-Services.ps1
-│   │       Disable-SystemRestore.ps1
-│   │       Disable-Telemetry.ps1
-│   │
-│   ├───Enable
-│   │       Enable-TaskbarEndTask.ps1
+│   │       Remove-AppxPackages.ps1
+│   │       Remove-Capabilities.ps1
+│   │       Remove-OneDrive.ps1
 │   │
 │   ├───Helpers
-│   │       Install-WingetPackage.ps1
 │   │       Request-Restart.ps1
 │   │       Set-RegistryValue.ps1
 │   │       Start-Elevated.ps1
 │   │       Write-Log.ps1
 │   │
-│   ├───Remove
-│   │       Remove-AppxPackages.ps1
-│   │       Remove-Capabilities.ps1
-│   │       Remove-OneDrive.ps1
+│   ├───Install
+│   │       Install-ApplicationsBundle.ps1
+│   │       Install-WingetPackage.ps1
 │   │
-│   ├───Set
+│   ├───Privacy
+│   │       Disable-AppPermissions.ps1
+│   │       Disable-Telemetry.ps1
+│   │
+│   ├───System
+│   │       Disable-SystemRestore.ps1
 │   │       Set-DnsProvider.ps1
 │   │       Set-PowerPlan.ps1
 │   │       Set-SystemClock.ps1
+│   │
+│   ├───SystemBehavior
+│   │       Disable-GameDVR.ps1
+│   │       Disable-PointerPrecision.ps1
+│   │       Enable-TaskbarEndTask.ps1
 │   │
 │   └───UI
 │           Write-Banner.ps1
@@ -204,22 +224,26 @@ For the full walkthrough, including manual Windows settings, drivers, and app-sp
 ├───guides
 │       windows-gaming-post-install-guide.md
 │
+├───menus
+│       Extras.ps1
+│       Maintenance.ps1
+│
 └───scripts
-    │   CleanSystem.ps1
     │   ConfigurePrivacy.ps1
     │   ConfigureSystemBehavior.ps1
     │   DebloatSystem.ps1
-    │   DisableServices.ps1
-    │   Extras.ps1
-    │   ImportBackup.ps1
     │   InstallApplications.ps1
     │   InstallDependencies.ps1
     │   SetupSystem.ps1
     │
-    └───extras
-            DisableMultiPlaneOverlay.ps1
+    ├───extras
+    │       DisableMultiPlaneOverlay.ps1
+    │       SetNewDnsProvider.ps1
+    │
+    └───maintenance
+            CleanSystem.ps1
+            OptimizeDisk.ps1
             RepairSystem.ps1
-            SetNewDnsProvider.ps1
 ```
 
 The real entry point is `main.ps1`. The menu script orchestrates the work, while the `configs/` files define package lists and system settings, and the `functions/` folder contains reusable PowerShell logic.
